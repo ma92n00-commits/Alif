@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>امتحان العلوم | مدرسة ألف</title>
+    
+    <!-- استدعاء خط عربي جميل (Cairo) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* إعدادات الصفحة العامة */
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #e0f7fa 0%, #80deea 100%);
+            margin: 0;
+            padding: 15px;
+            color: #333;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: #ffffff;
+            max-width: 650px;
+            margin: 0 auto;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-top: 6px solid #00acc1;
+        }
+
+        /* ترويسة الامتحان */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px dashed #b2ebf2;
+        }
+        .header h1 {
+            color: #006064;
+            margin: 0;
+            font-size: 1.8rem;
+        }
+        .header p {
+            color: #555;
+            margin: 5px 0 0;
+            font-size: 1rem;
+        }
+
+        /* تصميم كروت الأسئلة */
+        fieldset {
+            border: 1px solid #e0e0e0;
+            background-color: #f9fbfb;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+            transition: transform 0.2s;
+        }
+        
+        fieldset:hover {
+            border-color: #b2ebf2;
+            background-color: #fff;
+        }
+
+        legend {
+            background: #00838f;
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* النصوص والحقول */
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: 700;
+            color: #2c3e50;
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .sub-label {
+            font-weight: normal;
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        input[type="text"], input[type="number"], textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-size: 16px; /* حجم مناسب للجوال */
+            font-family: 'Cairo', sans-serif;
+            transition: all 0.3s ease;
+            background-color: #fff;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #00acc1;
+            outline: none;
+            box-shadow: 0 0 8px rgba(0, 172, 193, 0.2);
+        }
+
+        /* تنسيق خاص لأسئلة الصح والخطأ لجعلها متجاوبة */
+        .tf-wrapper {
+            background: #fff;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+            margin-bottom: 10px;
+        }
+        .tf-container {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap; /* يسمح بالنزول لسطر جديد في الشاشات الصغيرة */
+        }
+        .tf-select { flex: 1; min-width: 80px; }
+        .tf-input { flex: 2; min-width: 150px; }
+
+        /* تنسيق الصورة */
+        .img-container {
+            text-align: center;
+            margin: 20px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 10px;
+            border: 1px dashed #ccc;
+        }
+        .exam-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        /* زر الإرسال */
+        button {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(45deg, #00838f, #00acc1);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: 'Cairo', sans-serif;
+            box-shadow: 0 4px 15px rgba(0, 131, 143, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 131, 143, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        /* تحسينات للشاشات الصغيرة */
+        @media (max-width: 480px) {
+            .container { padding: 15px; }
+            .header h1 { font-size: 1.5rem; }
+            legend { font-size: 0.85rem; }
+            input, select { padding: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>مدرسة ألف التعليمية 🎓</h1>
+        <p>امتحان مادة العلوم - الفصل الدراسي الأول 2025</p>
+        <p style="color: #00838f; font-weight: bold;">المعلمة: عائشة حاج حنظل</p>
+    </div>
+
+    <form id="examForm">
+        <!-- 📝 قسم البيانات الشخصية -->
+        <fieldset style="border-color: #00acc1;">
+            <legend>بيانات الطالب</legend>
+            <label>الاسم الثلاثي:</label>
+            <input type="text" id="name" required placeholder="اكتب اسمك كاملاً...">
+            <label>الرقم الامتحاني:</label>
+            <input type="number" id="number" required placeholder="مثال: 105" inputmode="numeric">
+        </fieldset>
+
+        <!-- 1️⃣ السؤال الأول -->
+        <fieldset>
+            <legend>أولاً: املأ الفراغات</legend>
+            
+            <label>1. الطاقة التي يختزنها الجسم هي طاقة:</label>
+            <input type="text" id="q1_energy" required>
+
+            <label>2. يتكون الجهاز العصبي من (.....) والنخاع الشوكي و (.....):</label>
+            <input type="text" id="q2_nervous" placeholder="الجزأين الناقصين..." required>
+
+            <label>3. اعتاد النوم فترة كافية من (.....) ساعات:</label>
+            <input type="text" id="q3_sleep" placeholder="عدد الساعات..." required>
+
+            <label>4. مادة لا يمكن تفكيكها إلى عناصر أخرى:</label>
+            <input type="text" id="q4_substance" required>
+
+            <label>5. هي أصغر جزء من المادة:</label>
+            <input type="text" id="q5_atom" required>
+        </fieldset>
+
+        <!-- 2️⃣ السؤال الثاني -->
+        <fieldset>
+            <legend>ثانياً: التوصيل (اختر الإجابة)</legend>
+            
+            <label>1. تعد عضلة القلب من:</label>
+            <select id="match1" required>
+                <option value="" disabled selected>-- اختر الإجابة --</option>
+                <option value="طاقة حركية">طاقة حركية</option>
+                <option value="العضلات اللا إرادية">العضلات اللا إرادية</option>
+                <option value="بازدياد درجة الحرارة">بازدياد درجة الحرارة</option>
+                <option value="دماغية وشوكية">دماغية وشوكية</option>
+            </select>
+
+            <label>2. يمتلك الجسم المتحرك:</label>
+            <select id="match2" required>
+                <option value="" disabled selected>-- اختر الإجابة --</option>
+                <option value="طاقة حركية">طاقة حركية</option>
+                <option value="العضلات اللا إرادية">العضلات اللا إرادية</option>
+                <option value="بازدياد درجة الحرارة">بازدياد درجة الحرارة</option>
+                <option value="دماغية وشوكية">دماغية وشوكية</option>
+            </select>
+
+            <label>3. تقسم الأعصاب إلى:</label>
+            <select id="match3" required>
+                <option value="" disabled selected>-- اختر الإجابة --</option>
+                <option value="طاقة حركية">طاقة حركية</option>
+                <option value="العضلات اللا إرادية">العضلات اللا إرادية</option>
+                <option value="بازدياد درجة الحرارة">بازدياد درجة الحرارة</option>
+                <option value="دماغية وشوكية">دماغية وشوكية</option>
+            </select>
+
+            <label>4. تزداد سرعة الذوبان:</label>
+            <select id="match4" required>
+                <option value="" disabled selected>-- اختر الإجابة --</option>
+                <option value="طاقة حركية">طاقة حركية</option>
+                <option value="العضلات اللا إرادية">العضلات اللا إرادية</option>
+                <option value="بازدياد درجة الحرارة">بازدياد درجة الحرارة</option>
+                <option value="دماغية وشوكية">دماغية وشوكية</option>
+            </select>
+        </fieldset>
+
+        <!-- 3️⃣ السؤال الثالث -->
+        <fieldset>
+            <legend>ثالثاً: فسر علمياً</legend>
+            <label>سهولة حركة الرأس:</label>
+            <textarea id="explanation" rows="3" required placeholder="اكتب التفسير هنا..."></textarea>
+        </fieldset>
+
+        <!-- 4️⃣ السؤال الرابع -->
+        <fieldset>
+            <legend>رابعاً: صح أم خطأ</legend>
+            <p class="sub-label">ضع إشارة صح أو خطأ، وصحح الخطأ إن وجد.</p>
+
+            <div class="tf-wrapper">
+                <label style="margin-top:0">1. المخ مسؤول عن التوازن في الجسم:</label>
+                <div class="tf-container">
+                    <select id="tf1" class="tf-select"><option>صح</option><option>خطأ</option></select>
+                    <input type="text" id="corr1" class="tf-input" placeholder="التصحيح (اختياري)">
+                </div>
+            </div>
+
+            <div class="tf-wrapper">
+                <label style="margin-top:0">2. يعد طفل يقود دراجته مثالاً للطاقة الحركية:</label>
+                <div class="tf-container">
+                    <select id="tf2" class="tf-select"><option>صح</option><option>خطأ</option></select>
+                    <input type="text" id="corr2" class="tf-input" placeholder="التصحيح (اختياري)">
+                </div>
+            </div>
+
+            <div class="tf-wrapper">
+                <label style="margin-top:0">3. ينقل النخاع الشوكي التنبيهات الحسية من الجلد للمخ:</label>
+                <div class="tf-container">
+                    <select id="tf3" class="tf-select"><option>صح</option><option>خطأ</option></select>
+                    <input type="text" id="corr3" class="tf-input" placeholder="التصحيح (اختياري)">
+                </div>
+            </div>
+
+            <div class="tf-wrapper">
+                <label style="margin-top:0">4. تتكاثر جميع الحيوانات بالولادة فقط:</label>
+                <div class="tf-container">
+                    <select id="tf4" class="tf-select"><option>صح</option><option>خطأ</option></select>
+                    <input type="text" id="corr4" class="tf-input" placeholder="التصحيح (اختياري)">
+                </div>
+            </div>
+        </fieldset>
+
+        <!-- 5️⃣ السؤال الخامس (الصورة) -->
+        <fieldset>
+            <legend>خامساً: المسميات على الصورة</legend>
+            <div class="img-container">
+                <!-- ✅ هنا تم تعديل الصورة إلى .jpg -->
+                <img src="67.jpg" alt="الرسم التوضيحي" class="exam-image">
+            </div>
+            
+            <label>رقم 1 (المشير إليه بالسهم):</label>
+            <input type="text" id="img1" required placeholder="الاسم العلمي...">
+
+            <label>رقم 2 (المشير إليه بالسهم):</label>
+            <input type="text" id="img2" required placeholder="الاسم العلمي...">
+
+            <label>رقم 3 (المشير إليه بالسهم):</label>
+            <input type="text" id="img3" required placeholder="الاسم العلمي...">
+        </fieldset>
+
+        <button type="submit" id="submitBtn">إرسال ورقة الامتحان 📤</button>
+    </form>
+</div>
+
+<script>
+    // رابطك الفعال
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbwua0-mDjnI8gzE1zyBGqlp1CIN_9zRsiddjZCej2mnS4YIHbHFdNA2dVxSgpR8DuwdtQ/exec';
+    
+    const form = document.getElementById('examForm');
+    const submitBtn = document.getElementById('submitBtn');
+
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        submitBtn.innerText = "جاري الحفظ... ⏳";
+        submitBtn.style.opacity = "0.7";
+
+        // تجميع البيانات
+        let data = {
+            name: document.getElementById('name').value,
+            number: document.getElementById('number').value,
+            
+            q1_energy: document.getElementById('q1_energy').value,
+            q2_nervous: document.getElementById('q2_nervous').value,
+            q3_sleep: document.getElementById('q3_sleep').value,
+            q4_substance: document.getElementById('q4_substance').value,
+            q5_atom: document.getElementById('q5_atom').value,
+
+            match1: document.getElementById('match1').value,
+            match2: document.getElementById('match2').value,
+            match3: document.getElementById('match3').value,
+            match4: document.getElementById('match4').value,
+
+            explanation: document.getElementById('explanation').value,
+
+            tf1: document.getElementById('tf1').value, corr1: document.getElementById('corr1').value,
+            tf2: document.getElementById('tf2').value, corr2: document.getElementById('corr2').value,
+            tf3: document.getElementById('tf3').value, corr3: document.getElementById('corr3').value,
+            tf4: document.getElementById('tf4').value, corr4: document.getElementById('corr4').value,
+
+            img1: document.getElementById('img1').value,
+            img2: document.getElementById('img2').value,
+            img3: document.getElementById('img3').value
+        };
+
+        fetch(scriptURL, {
+            method: 'POST',
+            body: JSON.stringify(data),
+            mode: 'no-cors'
+        })
+        .then(() => {
+            alert("✅ تم استلام إجاباتك بنجاح! بالتوفيق يا بطل.");
+            form.reset();
+            submitBtn.innerText = "إرسال ورقة الامتحان 📤";
+            submitBtn.style.opacity = "1";
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        })
+        .catch(error => {
+            console.error('Error!', error.message);
+            alert("❌ حدث خطأ في الاتصال، حاول مرة أخرى.");
+            submitBtn.innerText = "إرسال ورقة الامتحان 📤";
+            submitBtn.style.opacity = "1";
+        });
+    });
+</script>
+
+</body>
+</html>
